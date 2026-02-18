@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fatima</title>
+
+<style>
+body{
+    background:#0f0f0f;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+    margin:0;
+    overflow:hidden;
+    font-family:Arial;
+}
+
+.contenedor{
+    position:relative;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+
+/* corazón */
+.corazon{
+    width:300px;
+    height:280px;
+    transform-origin:center;
+    animation:latido 1.4s infinite ease-in-out;
+    animation-delay:5.2s;
+    z-index:1;
+}
+
+/* línea */
+.linea{
+    fill:none;
+    stroke:#ff2e4d;
+    stroke-width:4;
+    stroke-dasharray:1;
+    stroke-dashoffset:1;
+    animation:dibujar 4s ease forwards;
+}
+
+/* relleno */
+.relleno{
+    fill:#ff2e4d;
+    opacity:0;
+    animation:rellenar 1.2s forwards;
+    animation-delay:4s;
+    filter: drop-shadow(0 0 12px rgba(255,50,80,.8));
+}
+
+/* TEXTO ENCIMA DEL CORAZÓN */
+#nombre{
+    position:absolute;
+    z-index:2;
+    width:220px;
+    text-align:center;
+    color:#ffe4e8;
+    font-size:16px;
+    line-height:1.4;
+    opacity:0;
+    animation:aparecer 2s forwards, vibrar 2s infinite ease-in-out;
+    animation-delay:4.5s,4.5s;
+    text-shadow:0 0 14px rgba(255,255,255,.9);
+}
+
+/* animaciones */
+
+@keyframes dibujar{
+    to{stroke-dashoffset:0;}
+}
+
+@keyframes rellenar{
+    to{opacity:1;}
+}
+
+@keyframes aparecer{
+    to{opacity:1;}
+}
+
+@keyframes latido{
+    0%{transform:scale(1);}
+    50%{transform:scale(1.1);}
+    100%{transform:scale(1);}
+}
+
+@keyframes vibrar{
+    0%,100%{transform:translate(0,0);}
+    25%{transform:translate(1px,-1px);}
+    50%{transform:translate(-1px,1px);}
+    75%{transform:translate(1px,1px);}
+}
+</style>
+</head>
+
+<body>
+
+<div class="contenedor">
+
+<div id="nombre">
+FATIMA ME LLEGAS AL KEKE,<br>
+YO SOLO SALGO<br>
+DE NOCHE ;)
+</div>
+
+<svg class="corazon" viewBox="0 0 512 512">
+
+<path class="relleno" pathLength="1"
+d="M256 464
+C 120 360, 32 280, 32 180
+A 100 100 0 0 1 256 140
+A 100 100 0 0 1 480 180
+C 480 280, 392 360, 256 464 Z"/>
+
+<path class="linea" pathLength="1"
+d="M256 464
+C 120 360, 32 280, 32 180
+A 100 100 0 0 1 256 140
+A 100 100 0 0 1 480 180
+C 480 280, 392 360, 256 464 Z"/>
+
+</svg>
+
+</div>
+
+</body>
+</html>
